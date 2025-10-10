@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
 @section('title', 'Dashboard')
-
+<!-- el header es el body -->
 @section('content_header')
-    <h1>Dashboard</h1>
+    <h1>Dashboard View Home</h1>
 @stop
 
 @section('content')

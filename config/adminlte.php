@@ -327,6 +327,18 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
+    /* Despues de la ruta añadimos al sidebar conductor */
+        [
+            'text' => 'Conductor',
+            'url' => '/conductor',
+            'icon' => 'fas fa-fw fa-user',
+        ],
+    /* Agregacion de buses */
+        [
+            'text' => 'Buses',
+            'url' => '/bus',
+            'icon' => 'fas fa-bus',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
@@ -337,6 +349,14 @@ return [
             'text' => 'change_password',
             'url' => 'admin/settings',
             'icon' => 'fas fa-fw fa-lock',
+        ],
+    /* añadimos la ruta Hola Mundo para que se vea en el Sidebar,
+    la url es de la carpeta views/hola_mundo y el text es el que aparece en el menu para redirigir 
+    icon es el de un mundo*/
+        [
+            'text' => 'Hola Mundor',
+            'url' => '/hola_mundo',
+            'icon' => 'fas fa-globe',
         ],
         [
             'text' => 'multilevel',
