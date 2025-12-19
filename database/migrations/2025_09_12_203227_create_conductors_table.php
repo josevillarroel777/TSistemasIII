@@ -14,13 +14,14 @@ return new class extends Migration
         Schema::create('tbl_conductor', function (Blueprint $table) {
             $table->id();
 
-            $table->string('dni',20)->nullable();
-            $table->string('nombre',50)->nullable();
-            $table->string('apellido',50)->nullable();
-            $table->integer('celular');
-            $table->string('direccion',100)->nullable();
-            $table->string('correo_electronico',100);
-            // 🔥 estado de nullable() a default true, default(true)->change(modifica una col existente) 
+            $table->string('dni',20)->nullable(false); //Not null
+            $table->string('num_licencia',20)->nullable(false);
+            $table->string('nombre',50)->nullable(false);
+            $table->string('apellido',50)->nullable(false);
+            $table->integer('celular')->nullable(false);
+            $table->string('domicilio',100)->nullable(false);
+            $table->string('correo_electronico',100)->nullable();
+            // Estado de nullable() a default true, default(true)->change(modifica una col existente) 
             $table->boolean('estado')->default(true);
 
             $table->timestamps();

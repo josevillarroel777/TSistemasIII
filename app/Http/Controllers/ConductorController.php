@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Conductor;
+
+use App\Models\Bus;
+
 use Illuminate\Http\Request;
 
 class ConductorController extends Controller
-{ /* con el comando php artisan make:controller UserController se crea esta carpeta despues del modelo*/
+{ /* con el comando php artisan make:controller CoductorController se crea esta carpeta despues del modelo*/
     public function index() {
         /* Conductor selecciona la carp con los campos específicos del modelo Conductor
     Ahora se hace la consulta mediante ajax con el metodo data ya no con blade */
@@ -17,11 +20,11 @@ class ConductorController extends Controller
     }
     /* Creamos el método data() que enviará el mismo query que enviamos inicialmente en index() */
     public function data() {
-        $conductores = Conductor::select('id', 'dni', 'nombre', 'apellido', 'celular', 'direccion', 'correo_electronico')
+        $conductor = Conductor::select('id', 'dni','num_licencia', 'nombre', 'apellido', 'celular', 'domicilio', 'correo_electronico')
             ->where('estado', true)
             ->get();
 
-        return response()->json(['data' => $conductores]); /* respuesta jason cargando la consulta a var data */
+        return response()->json(['data' => $conductor]); /* respuesta jason cargando la consulta a var data */
     }
 
     /* la variable request recoje todos los valores de los inputs del formulario con post */
@@ -29,11 +32,12 @@ class ConductorController extends Controller
         // Validación mínima 
         $data = $request->validate([
             'dni' => 'required|string|max:20',
+            'num_licencia' => 'required|string|max:20',
             'nombre' => 'required|string|max:50',
             'apellido' => 'required|string|max:50',
-            'celular' => 'nullable|integer',
-            'direccion' => 'required|string|max:100',
-            'correo_electronico' => 'required|email|max:100',
+            'celular' => 'required|integer',
+            'domicilio' => 'required|string|max:100',
+            'correo_electronico' => 'nullable|email|max:100',
         ]);
         // Campos adicionales 
         // El modelo ahora maneja el estado automaticamente
@@ -42,13 +46,14 @@ class ConductorController extends Controller
         /* $data['categoria_id'] = 1; categoría por defecto (provicional) */ 
 
         try {
-        $conductor = Conductor::create($data);
+            /* Creacion del registro */
+            $conductor = Conductor::create($data);
 
-        return response()->json([
-            'success'  => true,
-            'message'  => 'Conductor creado',
-            'conductor' => $conductor,
-        ], 201);
+            return response()->json([
+                'success'  => true,
+                'message'  => 'Conductor creado',
+                'conductor' => $conductor,
+            ], 201);
         } catch (\Exception $e) {
             
             return response()->json([
@@ -58,8 +63,9 @@ class ConductorController extends Controller
         }
     }
 
-    /* funcion borrar conductor */
-    public function destroy($id) {
+    /* ELIMINAR CONDUCTOR */
+    public function destroy($id)
+    {
         $conductor = Conductor::find($id);
         if ($conductor) {
             $conductor->estado = false; // eliminación lógica
@@ -76,9 +82,9 @@ class ConductorController extends Controller
         ]);
     }
 
-    /* funcion editar conductor */
+    /* MOSTRAR CONDUCTOR */
     public function show($id) {
-        $conductor = Conductor::select('id','dni','nombre','apellido','celular','direccion','correo_electronico')
+        $conductor = Conductor::select('id','dni','num_licencia','nombre','apellido','celular','domicilio','correo_electronico')
         ->where('estado', true)
         ->where('id', $id)
         ->first();
@@ -86,23 +92,25 @@ class ConductorController extends Controller
         return response()->json($conductor);
     }
 
-    /* funcion editar conductor */
+    /* EDITAR CONDUCTOR */
     public function update(Request $request, $id) {
         $request->validate([
             'dni' => 'required|string|max:20',
+            'num_licencia' => 'required|string|max:20',
             'nombre' => 'required|string|max:50',
             'apellido' => 'required|string|max:50',
-            'celular' => 'nullable|integer',
-            'direccion' => 'required|string|max:100',
-            'correo_electronico' => 'required|email|max:100', ]);
+            'celular' => 'required|integer',
+            'domicilio' => 'required|string|max:100',
+            'correo_electronico' => 'nullable|email|max:100', ]);
 
         $conductor = Conductor::findOrFail($id);
 
         $conductor->dni = $request->dni;
+        $conductor->num_licencia = $request->num_licencia;
         $conductor->nombre = $request->nombre;
         $conductor->apellido = $request->apellido;
         $conductor->celular = $request->celular;
-        $conductor->direccion = $request->direccion;
+        $conductor->domicilio = $request->domicilio;
         $conductor->correo_electronico = $request->correo_electronico;
         
         $conductor->save();
@@ -111,5 +119,28 @@ class ConductorController extends Controller
             'success' => true,
             'message' => 'Conductor actualizado correctamente',
             'data' => $conductor ]);
+    }
+
+    // FUNCIONES AÑADIDAS - cargar datos de tabla bus
+    // Método para obtener buses sin conductor
+    public function getBusesDisponibles()
+    {
+        $buses = Bus::whereNull('fkid_conductor')
+                   ->orWhere('fkid_conductor', '')
+                   ->where('estado', true)
+                   ->get(['id', 'num_bus', 'matricula', 'categoria']);
+        
+        return response()->json($buses);
+    }
+
+    // Método para obtener conductores sin bus asignado
+    public function getConductoresDisponibles()
+    {
+        // Conductores que no tienen un bus asignado
+        $conductor = Conductor::whereDoesntHave('bus')
+            ->where('estado', 'activo')
+            ->get(['id', 'dni', 'num_licencia', 'nombre', 'apellido', 'celular']);
+
+        return response()->json($conductor);
     }
 }

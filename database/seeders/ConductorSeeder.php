@@ -16,10 +16,11 @@ class ConductorSeeder extends Seeder
          Conductor::insert ([
             [
                 'dni' => '12345678',
+                'num_licencia' => '1651885',
                 'nombre' => 'Victor',
                 'apellido' => 'Pérez García',
                 'celular' => 987654321,
-                'direccion' => 'Av. Siempre Viva 123, Springfield',
+                'domicilio' => 'Av. Siempre Viva 123, Springfield',
                 'correo_electronico' => 'juan.perez@email.com',
                 'estado' => true,
                 'created_at' => now(),
@@ -27,10 +28,11 @@ class ConductorSeeder extends Seeder
             ],
             [
                 'dni' => '87654321',
+                'num_licencia' => '11544888',
                 'nombre' => 'Samuel',
                 'apellido' => 'López Martínez',
                 'celular' => 912345678,
-                'direccion' => 'Calle Falsa 456, Lima',
+                'domicilio' => 'Calle Falsa 456, Lima',
                 'correo_electronico' => 'maria.lopez@email.com',
                 'estado' => true,
                 'created_at' => now(),
@@ -38,10 +40,11 @@ class ConductorSeeder extends Seeder
             ],
             [
                 'dni' => '45678912',
+                'num_licencia' => '7777885',
                 'nombre' => 'Carlos',
                 'apellido' => 'Rodríguez Vargas',
                 'celular' => 934567890,
-                'direccion' => 'Jr. Libertad 789, Arequipa',
+                'domicilio' => 'Jr. Libertad 789, Arequipa',
                 'correo_electronico' => 'carlos.rodriguez@email.com',
                 'estado' => true,
                 'created_at' => now(),

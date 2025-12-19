@@ -327,18 +327,50 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
-    /* Despues de la ruta añadimos al sidebar conductor */
+        /* TERMINAL */
         [
-            'text' => 'Conductor',
-            'url' => '/conductor',
-            'icon' => 'fas fa-fw fa-user',
+            'text' => 'Terminal',
+            'url' => '/terminal',
+            'icon' => 'fas fa-fw fa-building',
         ],
-    /* Agregacion de buses */
+
+        /* BUSES */
         [
             'text' => 'Buses',
             'url' => '/bus',
-            'icon' => 'fas fa-bus',
+            'icon' => 'fas fa-fw fa-bus',
         ],
+
+        /* CONDUCTORES */
+        [
+            'text' => 'Conductores',
+            'url' => '/conductor',
+            'icon' => 'fas fa-fw fa-users',
+            'can' => 'ver-conductores',
+        ],
+
+        /* PASAJEROS */
+        [
+            'text' => 'Pasajeros',
+            'url' => '/pasajero',
+            'icon' => 'fas fa-fw fa-user-friends',
+            'can' => 'ver-pasajeros',
+        ],
+
+        /* VIAJES */
+        [
+            'text' => 'Viajes',
+            'url' => '/viaje',
+            'icon' => 'fas fa-fw fa-route',
+        ],
+
+        /* BOLETOS */
+        [
+            'text' => 'Boletos',
+            'url' => '/boleto',
+            'icon' => 'fas fa-fw fa-ticket-alt',
+        ],
+
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
@@ -349,14 +381,6 @@ return [
             'text' => 'change_password',
             'url' => 'admin/settings',
             'icon' => 'fas fa-fw fa-lock',
-        ],
-    /* añadimos la ruta Hola Mundo para que se vea en el Sidebar,
-    la url es de la carpeta views/hola_mundo y el text es el que aparece en el menu para redirigir 
-    icon es el de un mundo*/
-        [
-            'text' => 'Hola Mundor',
-            'url' => '/hola_mundo',
-            'icon' => 'fas fa-globe',
         ],
         [
             'text' => 'multilevel',

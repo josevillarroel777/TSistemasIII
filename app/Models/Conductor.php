@@ -12,14 +12,20 @@ php artisan make model Procucto -m  para empezar con el modelado creando esta ca
     use HasFactory; /* Hace que el modelo pueda usar Factorys para crear datos de prueba */
 
     protected $table = 'tbl_conductor';
+
+    public function bus() /* añadido func */
+    {
+        return $this->hasOne(Bus::class, 'fkid_conductor');
+    }
 /* fillable Protege contra asignación masiva es una medida de seguridad evita que malintencionados modifiquen campos que no deberían.
 Define qué campos pueden ser llenados con create(), update(), fill() */
     protected $fillable = [
         'dni',
+        'num_licencia',
         'nombre',
         'apellido',
         'celular',
-        'direccion',
+        'domicilio',
         'correo_electronico',
         'estado'
     ];
